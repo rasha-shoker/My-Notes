@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>My Note</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <header>
+      <h1>My Note</h1>
+      <nav>
+        <ul type="disc"></ul>
+      </nav>
+    </header>
+
+    <!-- Editor -->
+    <section id="editor">
+      <h2>Write a Note</h2>
+
+      <!-- Toolbar -->
+      <div class="toolbar" role="toolbar" aria-label="Formatting">
+        <button class="btn" data-cmd="formatBlock" data-val="h1">H1</button>
+        <button class="btn" data-cmd="formatBlock" data-val="h2">H2</button>
+        <button class="btn" data-cmd="bold"><b>B</b></button>
+        <button class="btn" data-cmd="italic"><i>I</i></button>
+        <button class="btn" data-cmd="underline"><u>U</u></button>
+        <button class="btn" data-cmd="insertUnorderedList">• List</button>
+        <button class="btn" data-cmd="insertOrderedList">1. List</button>
+      </div>
+
+      <!-- Title + content -->
+      <div class="grid one">
+        <div>
+          <label for="title">Title</label>
+          <input id="title" placeholder="Enter title..." />
+        </div>
+      </div>
+
+      <label for="content">Content</label>
+      <div id="content" contenteditable="true" spellcheck="true" class="editor"></div>
+
+      <div class="row actions">
+        <button id="save" class="btn primary">Save</button>
+        <button id="clear" class="btn">Clear</button>
+      </div>
+    </section>
+
+    <!-- Saved notes -->
+    <section id="saved">
+      <h2>Saved Notes</h2>
+
+      <!-- Search Bar -->
+      <div class="search-bar">
+        <label for="search">Search by Title</label>
+        <input id="search" placeholder="Type to search..." />
+      </div>
+
+      <div id="notes" class="notes-list" role="list"></div>
+
+      <div class="row actions">
+        <button id="wipe" class="btn danger">Delete all</button>
+      </div>
+    </section>
+
+    <footer>
+      <p>&copy; 2025 My Note.</p>
+    </footer>
+
+    <script src="app.js"></script>
+  </body>
+</html>
